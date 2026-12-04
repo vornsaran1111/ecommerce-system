@@ -26,6 +26,7 @@ public interface CustomerPersistenceMapper {
     default PhoneNumber toPhoneNumber(String phoneNumber) {
         return phoneNumber == null ? null : new PhoneNumber(phoneNumber);
     }
-
     CustomerResult toCustomerResult(CustomerEntity customerEntity);
+    CustomerResult customerEntityToCustomerResult(CustomerEntity customerEntity);
+
 }

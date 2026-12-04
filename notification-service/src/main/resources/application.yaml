@@ -1,0 +1,18 @@
+server:
+  port: 8555
+spring:
+  application:
+    name: notification-service
+  kafka:
+    bootstrap-servers: localhost:29092,localhost:29094,localhost:29096
+    consumer:
+      auto-offset-reset: earliest
+      group-id: ${spring.application.name}
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+
+rocketmq:
+  name-server: 127.0.0.1:9876
+  producer:
+    group: ${spring.application.name}
+    send-message-timeout: 10000
