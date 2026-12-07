@@ -26,12 +26,16 @@ public class PaymentDomainServiceImpl implements PaymentDomainService {
     /// @param failureMessages
     /// @return
     @Override
-    public PaymentEvent validateAndInitiatePayment(Payment payment, CreditEntry creditEntry, List<CreditHistory> creditHistories, List<String> failureMessages) { payment.validatePayment(failureMessages);
+    public PaymentEvent validateAndInitiatePayment(Payment payment, CreditEntry creditEntry, List<CreditHistory> creditHistories, List<String> failureMessages) {
+        payment.validatePayment(failureMessages);
         payment.initializePayment();
         validateCreditEntry(payment, creditEntry, failureMessages);
-        subtractCreditEntry(payment, creditEntry);
-        updateCreditHistory(payment, creditHistories, TransactionType.DEBIT);
-        validateCreditHistory(creditEntry, creditHistories, failureMessages);
+        //only touch credit when validation passed: subtractCreditAmount throws on insufficient credit
+        if (failureMessages.isEmpty()) {
+            subtractCreditEntry(payment, creditEntry);
+            updateCreditHistory(payment, creditHistories, TransactionType.DEBIT);
+            validateCreditHistory(creditEntry, creditHistories, failureMessages);
+        }
 
         if (failureMessages.isEmpty()) {
             payment.updateStatus(PaymentStatus.COMPLETED);

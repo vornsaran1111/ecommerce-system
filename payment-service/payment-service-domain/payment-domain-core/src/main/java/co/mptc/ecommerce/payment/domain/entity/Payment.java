@@ -50,7 +50,6 @@ public class Payment extends AggregateRoot<PaymentId> {
 
         setId(new PaymentId(UUID.randomUUID()));
         createdAt = ZonedDateTime.now(ZoneId.of("UTC"));
-        paymentStatus = PaymentStatus.PENDING;
     }
 
     public void updateStatus(PaymentStatus paymentStatus) {

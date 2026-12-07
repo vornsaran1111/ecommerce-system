@@ -2,6 +2,7 @@ package co.mptc.ecommerce.order.messaging.publisher;
 
 import co.mptc.ecommerce.order.domain.event.OrderCreatedEvent;
 import co.mptc.ecommerce.order.domain.port.output.publisher.OrderCreateMessagePublisher;
+import co.mptc.ecommerce.rocketmq.model.PaymentOrderStatus;
 import co.mptc.ecommerce.rocketmq.model.PaymentRequestModel;
 import co.mptc.ecommerce.rocketmq.producer.RocketMQProducer;
 import lombok.RequiredArgsConstructor;
@@ -29,6 +30,8 @@ public class OrderCreatedRocketMQPublisher implements OrderCreateMessagePublishe
         PaymentRequestModel paymentRequestModel = PaymentRequestModel.builder()
                 .orderId(orderId)
                 .customerId(domainEvent.getOrder().getCustomerId().value().toString())
+                .price(domainEvent.getOrder().getPrice().amount())
+                .paymentOrderStatus(PaymentOrderStatus.PENDING)
                 .build();
 
 

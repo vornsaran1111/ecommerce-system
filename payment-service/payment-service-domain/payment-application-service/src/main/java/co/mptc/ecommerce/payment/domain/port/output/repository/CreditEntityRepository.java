@@ -1,4 +1,4 @@
-package co.mptc.ecommerce.payment.domain.port.output;
+package co.mptc.ecommerce.payment.domain.port.output.repository;
 
 import co.mptc.ecommerce.order.domain.valueObject.CustomerId;
 import co.mptc.ecommerce.payment.domain.entity.CreditEntry;

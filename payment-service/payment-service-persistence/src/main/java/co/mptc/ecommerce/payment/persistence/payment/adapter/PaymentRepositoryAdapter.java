@@ -1,7 +1,7 @@
 package co.mptc.ecommerce.payment.persistence.payment.adapter;
 
 import co.mptc.ecommerce.payment.domain.entity.Payment;
-import co.mptc.ecommerce.payment.domain.port.output.PaymentRepository;
+import co.mptc.ecommerce.payment.domain.port.output.repository.PaymentRepository;
 import co.mptc.ecommerce.payment.persistence.payment.entity.PaymentEntity;
 import co.mptc.ecommerce.payment.persistence.payment.mapper.PaymentPersistenceMapper;
 import co.mptc.ecommerce.payment.persistence.payment.repository.PaymentJpaRepository;

@@ -2,7 +2,7 @@ package co.mptc.ecommerce.payment.persistence.creditentry.adapter;
 
 import co.mptc.ecommerce.order.domain.valueObject.CustomerId;
 import co.mptc.ecommerce.payment.domain.entity.CreditEntry;
-import co.mptc.ecommerce.payment.domain.port.output.CreditEntityRepository;
+import co.mptc.ecommerce.payment.domain.port.output.repository.CreditEntityRepository;
 import co.mptc.ecommerce.payment.persistence.creditentry.entity.CreditEntryEntity;
 import co.mptc.ecommerce.payment.persistence.creditentry.mapper.CreditEntryPersistenceMapper;
 import co.mptc.ecommerce.payment.persistence.creditentry.repository.CreditEntryJpaRepository;

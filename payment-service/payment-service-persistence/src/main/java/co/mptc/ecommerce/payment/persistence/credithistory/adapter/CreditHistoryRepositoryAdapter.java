@@ -2,7 +2,7 @@ package co.mptc.ecommerce.payment.persistence.credithistory.adapter;
 
 import co.mptc.ecommerce.order.domain.valueObject.CustomerId;
 import co.mptc.ecommerce.payment.domain.entity.CreditHistory;
-import co.mptc.ecommerce.payment.domain.port.output.CreditHistoryRepository;
+import co.mptc.ecommerce.payment.domain.port.output.repository.CreditHistoryRepository;
 import co.mptc.ecommerce.payment.persistence.credithistory.entity.CreditHistoryEntity;
 import co.mptc.ecommerce.payment.persistence.credithistory.mapper.CreditHistoryPersistenceMapper;
 import co.mptc.ecommerce.payment.persistence.credithistory.repository.CreditHistoryJpaRepository;
@@ -29,6 +29,10 @@ public class CreditHistoryRepositoryAdapter implements CreditHistoryRepository {
     /// @return
     @Override
     public Optional<List<CreditHistory>> findByCustomerId(CustomerId customerId) {
-        return Optional.empty();
+        List<CreditHistory> creditHistories = creditHistoryJpaRepository.findByCustomerId(customerId.value())
+                .stream()
+                .map(creditHistoryPersistenceMapper::creditHistoryEntityToCreditHistory)
+                .toList();
+        return creditHistories.isEmpty() ? Optional.empty() : Optional.of(creditHistories);
     }
 }
