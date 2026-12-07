@@ -14,6 +14,11 @@
     <dependencies>
         <dependency>
             <groupId>test</groupId>
+            <artifactId>common-rocketmq</artifactId>
+            <version>0.0.1-SNAPSHOT</version>
+        </dependency>
+        <dependency>
+            <groupId>test</groupId>
             <artifactId>order-application-service</artifactId>
             <version>0.0.1-SNAPSHOT</version>
         </dependency>

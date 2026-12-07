@@ -12,6 +12,11 @@
     <artifactId>payment-service-main</artifactId>
 
     <dependencies>
+        <dependency>
+            <groupId>test</groupId>
+            <artifactId>payment-service-messaging</artifactId>
+            <version>0.0.1-SNAPSHOT</version>
+        </dependency>
 
         <dependency>
             <groupId>test</groupId>

@@ -10,6 +10,8 @@ import co.mptc.ecommerce.customer.persistence.entity.CustomerEntity;
 import co.mptc.ecommerce.customer.persistence.mapper.CustomerPersistenceMapper;
 import co.mptc.ecommerce.customer.persistence.repository.CustomerJpaRepository;
 import lombok.RequiredArgsConstructor;
+import org.springframework.cache.annotation.CacheEvict;
+import org.springframework.cache.annotation.CachePut;
 import org.springframework.cache.annotation.Cacheable;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
@@ -31,7 +33,7 @@ public class CustomerRepositoryAdapter implements CustomerRepository {
     // key is a SpEL expression: a bare word is read as a property of the cache root object,
     // so "allCustomer" threw EL1008E. It must also vary by page/size or every page would
     // be served the first page that got cached.
-    @Cacheable(value = "customer", key = "'allCustomer-' + #page + '-' + #size")
+    @Cacheable(key = "'allCustomer'",cacheNames = "customer")
     @Override
     public PageResponse<CustomerResult> findAll(int page, int size) {
         Pageable pageable = PageRequest.of(page, size);
@@ -50,10 +52,11 @@ public class CustomerRepositoryAdapter implements CustomerRepository {
     /// @param customer
     /// @return
     @Override
-    public Customer save(Customer customer) {
+    @CachePut(key = "#customer.id.value", cacheNames = "customer")
+    public CustomerResult save(Customer customer) {
         CustomerEntity savedEntity = customerJpaRepository.save(
                 customerPersistenceMapper.customerToCustomerEntity(customer));
-        return customerPersistenceMapper.customerEntityToCustomer(savedEntity);
+        return customerPersistenceMapper.customerEntityToCustomerResult(savedEntity);
     }
 
     /// @param customerId
@@ -62,6 +65,15 @@ public class CustomerRepositoryAdapter implements CustomerRepository {
     public Optional<Customer> findById(CustomerId customerId) {
         return customerJpaRepository.findById(customerId.value())
                 .map(customerPersistenceMapper::customerEntityToCustomer);
+    }
+
+    /// @param customerId
+    /// @return
+    @Cacheable(cacheNames = "customer", key = "#customerId.value")
+    @Override
+    public Optional<CustomerResult> findByIdWithCache(CustomerId customerId) {
+        return customerJpaRepository.findById(customerId.value())
+                .map(customerPersistenceMapper::customerEntityToCustomerResult);
     }
 
     /// @param username
@@ -76,5 +88,12 @@ public class CustomerRepositoryAdapter implements CustomerRepository {
     @Override
     public boolean existsByEmail(String email) {
         return customerJpaRepository.existsByEmail(email);
+    }
+
+    /// @param customerId
+    @CacheEvict(cacheNames = "customer", key = "#customerId.value")
+    @Override
+    public void deleteById(CustomerId customerId) {
+        customerJpaRepository.deleteById(customerId.value());
     }
 }

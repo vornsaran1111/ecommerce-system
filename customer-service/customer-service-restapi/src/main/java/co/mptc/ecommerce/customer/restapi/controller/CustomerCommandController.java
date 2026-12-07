@@ -3,6 +3,7 @@ package co.mptc.ecommerce.customer.restapi.controller;
 import co.mptc.ecommerce.customer.domain.dto.*;
 import co.mptc.ecommerce.customer.domain.usecase.CreateCustomerUseCase;
 import co.mptc.ecommerce.customer.domain.usecase.DeactivateCustomerUseCase;
+import co.mptc.ecommerce.customer.domain.usecase.DeleteCustomerUseCase;
 import co.mptc.ecommerce.customer.domain.usecase.UpdateCustomerUseCase;
 import co.mptc.ecommerce.customer.restapi.dto.CustomerCreateRequest;
 import co.mptc.ecommerce.customer.restapi.dto.CustomerCreateResponse;
@@ -25,6 +26,7 @@ public class CustomerCommandController {
     private final UpdateCustomerUseCase updateCustomerUseCase;
     private final DeactivateCustomerUseCase deactivateCustomerUseCase;
     private final CustomerWebMapper customerWebMapper;
+    private final DeleteCustomerUseCase deleteCustomerUseCase;
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
@@ -47,4 +49,11 @@ public class CustomerCommandController {
     public void deactivateCustomer(@PathVariable UUID customerId){
         deactivateCustomerUseCase.execute(new DeactivateCustomerCommand(customerId));
     }
+
+    @DeleteMapping("/{customerId}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void deleteCustomerById(@PathVariable UUID customerId){
+        deleteCustomerUseCase.execute(new DeleteCustomerCommand(customerId));
+    }
+
 }

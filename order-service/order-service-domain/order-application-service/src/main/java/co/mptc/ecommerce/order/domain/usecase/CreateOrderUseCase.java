@@ -8,9 +8,10 @@ import co.mptc.ecommerce.order.domain.entity.Product;
 import co.mptc.ecommerce.order.domain.event.OrderCreatedEvent;
 import co.mptc.ecommerce.order.domain.exception.OrderDomainException;
 import co.mptc.ecommerce.order.domain.mapper.OrderDomainMapper;
-import co.mptc.ecommerce.order.domain.port.output.BusinessRepository;
-import co.mptc.ecommerce.order.domain.port.output.CustomerRepository;
-import co.mptc.ecommerce.order.domain.port.output.OrderRepository;
+import co.mptc.ecommerce.order.domain.port.output.publisher.OrderCreateMessagePublisher;
+import co.mptc.ecommerce.order.domain.port.output.repository.BusinessRepository;
+import co.mptc.ecommerce.order.domain.port.output.repository.CustomerRepository;
+import co.mptc.ecommerce.order.domain.port.output.repository.OrderRepository;
 import co.mptc.ecommerce.order.domain.service.OrderDomainService;
 import co.mptc.ecommerce.order.domain.valueObject.BusinessId;
 import co.mptc.ecommerce.order.domain.valueObject.Money;
@@ -32,6 +33,8 @@ public class CreateOrderUseCase {
     private final OrderRepository orderRepository;
     private final CustomerRepository customerRepository;
     private final BusinessRepository businessRepository;
+
+    private final OrderCreateMessagePublisher  orderCreateMessagePublisher;
 
     public CreateOrderResult execute(CreateOrderCommand createOrderCommand) {
 
@@ -65,6 +68,8 @@ public class CreateOrderUseCase {
         if (saveOrder == null) {
             throw new OrderDomainException("Could not save into database");
         }
+
+        orderCreateMessagePublisher.publish(createdEvent);
 
         return new CreateOrderResult(saveOrder.getId().value());
 

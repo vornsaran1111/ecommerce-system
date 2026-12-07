@@ -5,6 +5,7 @@ import co.mptc.ecommerce.client.exception.UserServiceUnavailableException;
 import co.mptc.ecommerce.client.feign.UserFeignClient;
 import co.mptc.ecommerce.customer.domain.dto.CreateCustomerCommand;
 import co.mptc.ecommerce.customer.domain.dto.CreateCustomerResult;
+import co.mptc.ecommerce.customer.domain.dto.CustomerResult;
 import co.mptc.ecommerce.customer.domain.entity.Customer;
 import co.mptc.ecommerce.customer.domain.event.CustomerCreatedEvent;
 import co.mptc.ecommerce.customer.domain.exception.CustomerAlreadyExistsException;
@@ -52,7 +53,7 @@ public class CreateCustomerUseCase {
 
         Customer customer = customerDomainMapper.createCustomerCommandToCustomer(createCustomerCommand);
         CustomerCreatedEvent customerCreatedEvent = customerDomainService.validateAndInitiateCustomer(customer);
-        Customer savedCustomer = customerRepository.save(customer);
+        CustomerResult savedCustomer = customerRepository.save(customer);
 
         if (savedCustomer == null) {
             log.error("Could not save customer with username: {}", createCustomerCommand.username());
@@ -60,7 +61,7 @@ public class CreateCustomerUseCase {
         }
 
         log.info("Customer created with id: {} at {}",
-                savedCustomer.getId().value(), customerCreatedEvent.getCreatedAt());
-        return new CreateCustomerResult(savedCustomer.getId().value());
+                savedCustomer.id(), customerCreatedEvent.getCreatedAt());
+        return new CreateCustomerResult(savedCustomer.id());
     }
 }

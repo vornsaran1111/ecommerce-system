@@ -6,6 +6,7 @@ import co.mptc.ecommerce.payment.domain.exception.PaymentDomainException;
 
 import java.time.ZoneId;
 import java.time.ZonedDateTime;
+import java.util.List;
 import java.util.UUID;
 
 public class Payment extends AggregateRoot<PaymentId> {
@@ -30,34 +31,32 @@ public class Payment extends AggregateRoot<PaymentId> {
     }
 
     //which order are user paying for and who is paying
-    public void validatePayment() {
-        if (orderId == null || customerId == null) {
-            throw new PaymentDomainException("Order id and customer id must be present for a payment");
-        }
+    public void validatePayment(List<String> failureMessages) {
+//        if (orderId == null || customerId == null) {
+//            throw new PaymentDomainException("Order id and customer id must be present for a payment");
+//        }
 
         //how much paying
         if (price == null || !price.isGraterThenZero()) {
-            throw new PaymentDomainException("Payment price must be greater than zero");
+           failureMessages.add("Total price must be greater than zero");
         }
     }
 
     public void initializePayment() {
         //prevents initialize twice
-        if (super.getId() != null || paymentStatus != null) {
-            throw new PaymentDomainException("Payment is not in correct status for initialization");
-        }
+//        if (super.getId() != null || paymentStatus != null) {
+//            throw new PaymentDomainException("Payment is not in correct status for initialization");
+//        }
 
         setId(new PaymentId(UUID.randomUUID()));
         createdAt = ZonedDateTime.now(ZoneId.of("UTC"));
-        paymentStatus = PaymentStatus.PENDING;
     }
 
-    public void updateStatus(PaymentStatus newPaymentStatus) {
-        if (paymentStatus != PaymentStatus.PENDING) {
-            throw new PaymentDomainException("Payment is not in correct state for status update");
-        }
-
-        paymentStatus = newPaymentStatus;
+    public void updateStatus(PaymentStatus paymentStatus) {
+//        if (paymentStatus != PaymentStatus.PENDING) {
+//            throw new PaymentDomainException("Payment is not in correct state for status update");
+//        }
+        this.paymentStatus = paymentStatus;
     }
 
     public OrderId getOrderId() {

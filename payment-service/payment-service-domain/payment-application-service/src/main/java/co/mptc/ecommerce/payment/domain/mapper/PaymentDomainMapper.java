@@ -11,5 +11,6 @@ public interface PaymentDomainMapper {
     @Mapping(source = "orderId", target = "orderId.value")
     @Mapping(source = "customerId", target = "customerId.value")
     @Mapping(source = "price", target = "price.amount")
+    @Mapping(source = "paymentId", target = "id.value")
     Payment createPaymentCommandToPayment(CreatePaymentCommand createPaymentCommand);
 }

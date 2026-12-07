@@ -1,5 +1,6 @@
 package co.mptc.ecommerce.customer.domain.usecase;
 
+import co.mptc.ecommerce.customer.domain.dto.CustomerResult;
 import co.mptc.ecommerce.customer.domain.dto.UpdateCustomerCommand;
 import co.mptc.ecommerce.customer.domain.dto.UpdateCustomerResult;
 import co.mptc.ecommerce.customer.domain.entity.Customer;
@@ -48,10 +49,10 @@ public class UpdateCustomerUseCase {
                 newEmail,
                 newPhoneNumber);
 
-        Customer savedCustomer = customerRepository.save(customer);
+        CustomerResult savedCustomer = customerRepository.save(customer);
 
         log.info("Customer updated with id: {} at {}",
-                savedCustomer.getId().value(), customerUpdatedEvent.getUpdatedAt());
-        return new UpdateCustomerResult(savedCustomer.getId().value());
+                savedCustomer.id(), customerUpdatedEvent.getUpdatedAt());
+        return new UpdateCustomerResult(savedCustomer.id());
     }
 }
