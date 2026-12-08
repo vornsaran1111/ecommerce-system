@@ -10,8 +10,9 @@ import org.mapstruct.*;
 
 import java.util.Arrays;
 import java.util.List;
+import java.util.UUID;
 
-@Mapper(componentModel = "spring")
+@Mapper(componentModel = "spring", imports = UUID.class)
 public interface OrderPersistenceMapper {
 
     @Mapping(source = "id.value", target = "id")
@@ -47,6 +48,7 @@ public interface OrderPersistenceMapper {
     @Mapping(target = "trackingId.value", source = "trackingId")
     @Mapping(target = "failureMessages", source = "failureMessages", qualifiedByName = "mapFailureMessagesToList")
     @Mapping(target = "deliveryAddress", source = "orderAddress")
+    @Mapping(target = "orderItems", source = "items")
     Order orderEntityToOrder(OrderEntity orderEntity);
 
     //Issue Map List<OrderItemEntity> to List<OrderItem>

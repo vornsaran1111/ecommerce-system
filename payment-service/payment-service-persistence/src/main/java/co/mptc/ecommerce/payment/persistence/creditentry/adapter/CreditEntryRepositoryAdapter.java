@@ -7,26 +7,35 @@ import co.mptc.ecommerce.payment.persistence.creditentry.entity.CreditEntryEntit
 import co.mptc.ecommerce.payment.persistence.creditentry.mapper.CreditEntryPersistenceMapper;
 import co.mptc.ecommerce.payment.persistence.creditentry.repository.CreditEntryJpaRepository;
 import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Component;
 import org.springframework.stereotype.Repository;
 
-@Repository
-@RequiredArgsConstructor
+import java.util.Optional;
+
+
+@Component
 public class CreditEntryRepositoryAdapter implements CreditEntityRepository {
 
     private final CreditEntryJpaRepository creditEntryJpaRepository;
     private final CreditEntryPersistenceMapper creditEntryPersistenceMapper;
 
+    public CreditEntryRepositoryAdapter(CreditEntryJpaRepository creditEntryJpaRepository,
+                                     CreditEntryPersistenceMapper creditEntryPersistenceMapper) {
+        this.creditEntryJpaRepository = creditEntryJpaRepository;
+        this.creditEntryPersistenceMapper = creditEntryPersistenceMapper;
+    }
+
     @Override
-    public CreditEntry findByCustomerId(CustomerId customerId) {
-        return creditEntryJpaRepository.findByCustomerId(customerId.value())
-                .map(creditEntryPersistenceMapper::creditEntryEntityToCreditEntry)
-                .orElse(null);   // use case checks null → throws PaymentDomainException
+    public Optional<CreditEntry> findByCustomerId(CustomerId customerId) {
+        return creditEntryJpaRepository
+                .findByCustomerId(customerId.value())
+                .map(creditEntryPersistenceMapper::creditEntryEntityToCreditEntry);
     }
 
     @Override
     public CreditEntry save(CreditEntry creditEntry) {
-        CreditEntryEntity entity = creditEntryPersistenceMapper.creditEntryToCreditEntryEntity(creditEntry);
-        // same id already in DB → JPA does UPDATE (not INSERT)
-        return creditEntryPersistenceMapper.creditEntryEntityToCreditEntry(creditEntryJpaRepository.save(entity));
+        return creditEntryPersistenceMapper
+                .creditEntryEntityToCreditEntry(creditEntryJpaRepository
+                        .save(creditEntryPersistenceMapper.creditEntryToCreditEntryEntity(creditEntry)));
     }
 }

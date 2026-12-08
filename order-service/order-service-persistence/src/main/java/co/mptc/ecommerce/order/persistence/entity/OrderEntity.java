@@ -27,7 +27,7 @@ public class OrderEntity {
 
     private BigDecimal price;
 
-    @OneToMany(mappedBy = "order", cascade = CascadeType.ALL) //, cascade = CascadeType.ALL, orphanRemoval = true
+    @OneToMany(mappedBy = "order", cascade = CascadeType.ALL,  fetch = FetchType.EAGER) //, cascade = CascadeType.ALL, orphanRemoval = true
     private List<OrderItemEntity> items;
 
     private UUID trackingId;

@@ -17,6 +17,22 @@ public class Payment extends AggregateRoot<PaymentId> {
     private PaymentStatus paymentStatus;
     private ZonedDateTime createdAt;
 
+    public void validatePayment(List<String> failureMessages) {
+        if (price == null || !price.isGraterThenZero()) {
+            failureMessages.add("Total price must be greater than zero!");
+        }
+
+    }
+
+    public void initializePayment() {
+        setId(new PaymentId(UUID.randomUUID()));
+        createdAt = ZonedDateTime.now(ZoneId.of("UTC"));
+    }
+
+
+    public void updateStatus(PaymentStatus paymentStatus) {
+        this.paymentStatus = paymentStatus;
+    }
     private Payment(Builder builder) {
         super.setId(builder.id);
         orderId = builder.orderId;
@@ -28,35 +44,6 @@ public class Payment extends AggregateRoot<PaymentId> {
 
     public static Builder builder() {
         return new Builder();
-    }
-
-    //which order are user paying for and who is paying
-    public void validatePayment(List<String> failureMessages) {
-//        if (orderId == null || customerId == null) {
-//            throw new PaymentDomainException("Order id and customer id must be present for a payment");
-//        }
-
-        //how much paying
-        if (price == null || !price.isGraterThenZero()) {
-           failureMessages.add("Total price must be greater than zero");
-        }
-    }
-
-    public void initializePayment() {
-        //prevents initialize twice
-//        if (super.getId() != null || paymentStatus != null) {
-//            throw new PaymentDomainException("Payment is not in correct status for initialization");
-//        }
-
-        setId(new PaymentId(UUID.randomUUID()));
-        createdAt = ZonedDateTime.now(ZoneId.of("UTC"));
-    }
-
-    public void updateStatus(PaymentStatus paymentStatus) {
-//        if (paymentStatus != PaymentStatus.PENDING) {
-//            throw new PaymentDomainException("Payment is not in correct state for status update");
-//        }
-        this.paymentStatus = paymentStatus;
     }
 
     public OrderId getOrderId() {
