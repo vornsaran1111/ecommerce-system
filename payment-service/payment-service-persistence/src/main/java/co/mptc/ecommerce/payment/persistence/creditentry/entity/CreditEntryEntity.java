@@ -26,13 +26,14 @@ public class CreditEntryEntity {
 
     @Override
     public boolean equals(Object o) {
+        if (this == o) return true;
         if (o == null || getClass() != o.getClass()) return false;
         CreditEntryEntity that = (CreditEntryEntity) o;
-        return Objects.equals(id, that.id) && Objects.equals(customerId, that.customerId) && Objects.equals(totalCreditAmount, that.totalCreditAmount);
+        return id.equals(that.id);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(id, customerId, totalCreditAmount);
+        return Objects.hash(id);
     }
 }

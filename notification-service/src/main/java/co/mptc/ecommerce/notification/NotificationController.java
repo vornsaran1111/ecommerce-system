@@ -4,7 +4,6 @@ import co.mptc.ecommerce.notification.dto.NotificationDto;
 import co.mptc.ecommerce.rocketmq.producer.RocketMQProducer;
 import lombok.RequiredArgsConstructor;
 import org.apache.rocketmq.common.message.MessageConst;
-import org.apache.rocketmq.spring.core.RocketMQTemplate;
 import org.springframework.http.HttpStatus;
 import org.springframework.messaging.Message;
 import org.springframework.messaging.support.MessageBuilder;
@@ -32,7 +31,6 @@ public class NotificationController {
         );
         return notificationDto;
     }
-
 
 
 }

@@ -19,11 +19,12 @@ public class OrderDomainServiceImpl implements OrderDomainService {
     /// @return
     @Override
     public OrderCreatedEvent validateAndInitiateOrder(Order order, Business business) {
+        // Validate business
         if (!business.isActive()) {
-            throw new OrderDomainException("Business with ID: " + business.getId() + " is not active.");
+            throw new OrderDomainException("Business wit ID: " +  business.getId() + "is not currently active");
         }
 
-        //list OrderItems
+        // Set order product information
         order.getOrderItems().forEach(orderItem -> {
             business.getProducts().forEach(businessProduct -> {
                 Product currentProduct = orderItem.getProduct();
@@ -34,9 +35,9 @@ public class OrderDomainServiceImpl implements OrderDomainService {
             });
         });
 
-        //set product information
         order.validationOrder();
         order.initializeOrder();
+
         return new OrderCreatedEvent(order, ZonedDateTime.now(ZoneId.of("UTC")));
     }
 
@@ -68,7 +69,7 @@ public class OrderDomainServiceImpl implements OrderDomainService {
     /// @param failureMessages
     @Override
     public void cancelOrder(Order order, List<String> failureMessages) {
-        order.initCancel(failureMessages);
+        order.cancel(failureMessages);
 
     }
 }

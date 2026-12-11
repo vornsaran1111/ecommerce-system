@@ -29,6 +29,7 @@ public class PaymentRepositoryAdapter implements PaymentRepository {
     /// @return
     @Override
     public Optional<Payment> findByOrderId(UUID orderId) {
-        return Optional.empty();
+        return paymentJpaRepository.findByOrderId(orderId)
+                .map(paymentPersistenceMapper::paymentEntityToPayment);
     }
 }

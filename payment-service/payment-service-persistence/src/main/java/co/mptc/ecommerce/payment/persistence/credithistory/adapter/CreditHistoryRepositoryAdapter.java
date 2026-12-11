@@ -11,6 +11,7 @@ import org.springframework.stereotype.Repository;
 
 import java.util.List;
 import java.util.Optional;
+import java.util.stream.Collectors;
 
 @Repository
 @RequiredArgsConstructor
@@ -29,10 +30,12 @@ public class CreditHistoryRepositoryAdapter implements CreditHistoryRepository {
     /// @return
     @Override
     public Optional<List<CreditHistory>> findByCustomerId(CustomerId customerId) {
-        List<CreditHistory> creditHistories = creditHistoryJpaRepository.findByCustomerId(customerId.value())
-                .stream()
-                .map(creditHistoryPersistenceMapper::creditHistoryEntityToCreditHistory)
-                .toList();
-        return creditHistories.isEmpty() ? Optional.empty() : Optional.of(creditHistories);
+        Optional<List<CreditHistoryEntity>> creditHistory =
+                creditHistoryJpaRepository.findByCustomerId(customerId.value());
+        return creditHistory
+                .map(creditHistoryList ->
+                        creditHistoryList.stream()
+                                .map(creditHistoryPersistenceMapper::creditHistoryEntityToCreditHistory)
+                                .collect(Collectors.toList()));
     }
 }
